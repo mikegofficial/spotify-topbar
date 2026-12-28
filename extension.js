@@ -39,16 +39,32 @@ function resolvePanelPlacement(positionKey) {
     return {boxName: spec.boxName, index};
 }
 
-function findSpotifyWindow() {
+function findPlayerWindow(player = null) {
     const windows = global.get_window_actors()
         .map(actor => actor.meta_window)
         .filter(win => win && !win.skip_taskbar);
 
-    for (const win of windows) {
+    const matchesToken = (win, token) => {
         const wmClass = (win.get_wm_class() ?? '').toLowerCase();
         const wmInstance = (win.get_wm_class_instance() ?? '').toLowerCase();
-        if (wmClass.includes('spotify') || wmInstance.includes('spotify'))
-            return win;
+        return wmClass.includes(token) || wmInstance.includes(token);
+    };
+
+    const preferredTokens = [];
+    const hint = `${player?.desktopEntry ?? ''} ${player?.identity ?? ''} ${player?.busName ?? ''}`.toLowerCase();
+    if (hint.includes('spotifast'))
+        preferredTokens.push('spotifast');
+    if (hint.includes('spotify'))
+        preferredTokens.push('spotify');
+    for (const token of ['spotifast', 'spotify']) {
+        if (!preferredTokens.includes(token))
+            preferredTokens.push(token);
+    }
+
+    for (const token of preferredTokens) {
+        const match = windows.find(win => matchesToken(win, token));
+        if (match)
+            return match;
     }
     return null;
 }
@@ -270,7 +286,8 @@ export default class SpotifyTopbarExtension extends Extension {
     }
 
     _toggleSpotifyWindow() {
-        const win = findSpotifyWindow();
+        const player = this._mpris?.getActiveSpotifyPlayer() ?? null;
+        const win = findPlayerWindow(player);
         if (!win)
             return;
 

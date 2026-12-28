@@ -11,7 +11,7 @@ Designed to stay compatible with global menu extensions (on the left) and right-
 - **Playback controls:** Previous, Play/Pause, and Next (placeable left or right of track info).
 - **Track & podcast info:** Shows `Artist — Track`, falling back to album/show name for podcasts.
 - **Mouse actions:** Scroll wheel adjusts Spotify volume, middle-click toggles play/pause, left-click focuses or minimizes the Spotify window.
-- **Dynamic visibility:** Hides automatically when Spotify isn't running.
+- **Dynamic visibility:** Hides automatically when Spotify or [Spotifast](https://github.com/crmne/spotifast) isn't running.
 - **Configurable placement:** Choose from 9 top bar positions (defaults to `leftmost-right`), max width, and individual visibility toggles in Preferences.
 
 ## Security & Compatibility

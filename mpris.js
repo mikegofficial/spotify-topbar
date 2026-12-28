@@ -6,6 +6,12 @@ const MPRIS_PATH = '/org/mpris/MediaPlayer2';
 const MPRIS_PLAYER_IFACE = 'org.mpris.MediaPlayer2.Player';
 const DBUS_PROPS_IFACE = 'org.freedesktop.DBus.Properties';
 const SPOTIFY_TRACK_ID_RE = /(?:\/track\/|spotify:track:)([A-Za-z0-9]{22})\b/;
+const SPOTIFY_CLIENT_TOKENS = new Set(['spotify', 'spotifast']);
+
+function isSpotifyBusName(busName) {
+    const lower = (busName ?? '').toLowerCase();
+    return lower.includes('spotify') || lower.includes('spotifast');
+}
 
 const MprisRootInterface = `
 <node>
@@ -87,7 +93,7 @@ class SpotifyMprisPlayer {
     }
 
     _initProxies() {
-        if (this.busName.toLowerCase().includes('spotify'))
+        if (isSpotifyBusName(this.busName))
             this._ensurePlayerProxy();
 
         new MprisRootProxy(
@@ -264,11 +270,11 @@ class SpotifyMprisPlayer {
     }
 
     get isSpotify() {
-        if (this.busName.toLowerCase().includes('spotify'))
+        if (isSpotifyBusName(this.busName))
             return true;
-        if (normalizeToken(this.identity) === 'spotify')
+        if (SPOTIFY_CLIENT_TOKENS.has(normalizeToken(this.identity)))
             return true;
-        if (normalizeToken(this.desktopEntry) === 'spotify')
+        if (SPOTIFY_CLIENT_TOKENS.has(normalizeToken(this.desktopEntry)))
             return true;
         return Boolean(this.spotifyTrackId);
     }
