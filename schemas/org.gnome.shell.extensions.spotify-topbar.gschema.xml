@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.spotify-topbar" path="/org/gnome/shell/extensions/spotify-topbar/">
+    <key name="position" type="s">
+      <default>'leftmost-right'</default>
+      <summary>Position on the top bar</summary>
+      <description>
+        Where Spotify controls appear on the top bar:
+        'far-left', 'mid-left', 'rightmost-left',
+        'middle-left', 'center', 'middle-right',
+        'leftmost-right', 'mid-right', 'far-right'.
+      </description>
+    </key>
+    <key name="controls-position" type="s">
+      <default>'right'</default>
+      <summary>Playback controls position</summary>
+      <description>Where playback controls appear relative to the track info: 'left' or 'right'.</description>
+    </key>
+    <key name="show-playback-controls" type="b">
+      <default>true</default>
+      <summary>Show playback controls</summary>
+      <description>Show Previous, Play/Pause, and Next buttons in the top bar.</description>
+    </key>
+    <key name="show-library-button" type="b">
+      <default>true</default>
+      <summary>Show Add to Library button</summary>
+      <description>Show the Spotify Liked Songs save/unsave toggle button in the top bar.</description>
+    </key>
+    <key name="show-spotify-icon" type="b">
+      <default>true</default>
+      <summary>Show Spotify icon</summary>
+      <description>Show the Spotify logo icon in the top bar.</description>
+    </key>
+    <key name="show-track-info" type="b">
+      <default>true</default>
+      <summary>Show artist and track info</summary>
+      <description>Show the current artist and track title in the top bar.</description>
+    </key>
+    <key name="hide-when-inactive" type="b">
+      <default>true</default>
+      <summary>Hide when Spotify is not running</summary>
+      <description>Show the top bar indicator only when Spotify is active on MPRIS.</description>
+    </key>
+    <key name="enable-volume-control" type="b">
+      <default>true</default>
+      <summary>Scroll wheel volume control</summary>
+      <description>Adjust Spotify volume by scrolling over the top bar indicator.</description>
+    </key>
+    <key name="enable-middle-click" type="b">
+      <default>true</default>
+      <summary>Middle-click play/pause</summary>
+      <description>Toggle play/pause with a middle-click on the track info area.</description>
+    </key>
+    <key name="minimize-on-second-click" type="b">
+      <default>true</default>
+      <summary>Minimize Spotify on second click</summary>
+      <description>First left-click focuses Spotify; clicking again while focused minimizes it.</description>
+    </key>
+    <key name="max-width" type="i">
+      <default>240</default>
+      <summary>Maximum track label width</summary>
+      <description>Maximum width in pixels for the artist/track label. Set 0 to disable limit.</description>
+    </key>
+  </schema>
+</schemalist>

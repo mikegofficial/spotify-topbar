@@ -1,0 +1,90 @@
+.spotify-topbar-button {
+    -natural-hpadding: 6px;
+    -minimum-hpadding: 4px;
+}
+
+.spotify-topbar-box {
+    spacing: 4px;
+}
+
+.spotify-topbar-info-btn {
+    padding: 0 4px;
+    border-radius: 99px;
+}
+
+.spotify-topbar-info-box {
+    spacing: 6px;
+}
+
+.spotify-topbar-logo {
+    icon-size: 16px;
+}
+
+.spotify-topbar-label {
+    font-weight: 500;
+}
+
+.spotify-topbar-time {
+    font-weight: 500;
+    font-feature-settings: "tnum";
+    opacity: 0.82;
+    padding-left: 2px;
+}
+
+.spotify-topbar-controls-box {
+    spacing: 1px;
+}
+
+.spotify-topbar-icon-btn {
+    padding: 2px 3px;
+    border-radius: 99px;
+    transition-duration: 100ms;
+}
+
+.spotify-topbar-icon-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.spotify-topbar-icon-btn:active {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.spotify-topbar-icon-btn StIcon {
+    icon-size: 14px;
+}
+
+.spotify-topbar-save-btn {
+    padding: 2px 3px;
+    border-radius: 99px;
+    opacity: 0.85;
+    transition-duration: 100ms;
+}
+
+.spotify-topbar-save-btn:hover {
+    opacity: 1.0;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+
+.spotify-topbar-save-btn:active {
+    background-color: rgba(255, 255, 255, 0.24);
+}
+
+.spotify-topbar-save-btn.is-saved {
+    opacity: 1.0;
+}
+
+.spotify-topbar-save-btn.is-saved:hover {
+    background-color: rgba(30, 215, 96, 0.18);
+}
+
+.spotify-topbar-save-btn.is-unconfigured {
+    opacity: 0.55;
+}
+
+.spotify-topbar-save-btn.is-loading {
+    opacity: 0.45;
+}
+
+.spotify-topbar-save-btn StIcon {
+    icon-size: 15px;
+}

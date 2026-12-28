@@ -1,0 +1,16 @@
+{
+  "uuid": "spotify-topbar@mikeg.local",
+  "name": "Spotify Top Bar Controls",
+  "description": "Minimal, secure GNOME top bar Spotify controls with track info, scroll volume, playback buttons, and Liked Songs library toggle (compatible with global menu and right-aligned clock).",
+  "settings-schema": "org.gnome.shell.extensions.spotify-topbar",
+  "shell-version": [
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51"
+  ],
+  "version": 1
+}
